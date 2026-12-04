@@ -1,0 +1,157 @@
+/* ===== Estilos propios del deck Wolbachia (sobre el modo .slide.clase de la plantilla) ===== */
+
+/* el fondo fuera del escenario y la barra siguen el tema */
+body{transition:background .4s}
+body.tema-papel{--bg:#F6F2E9;--ink:#1C1C1C;--grey:#6E6A62;--grey-d:#C9C1B1;background:#F6F2E9}
+body.tema-noche{--bg:#0F1B2D;--ink:#F3EBDD;--grey:#8C96A6;--grey-d:#34445C;background:#0F1B2D}
+body.tema-papel #rail{background:#C9C1B1} body.tema-noche #rail{background:#34445C}
+body.tema-papel.fs.bar-show #bar{background:rgba(246,242,233,.92)}
+.slide.clase .t-title{font-size:44px}
+.slide.clase .t-body{color:var(--ink)}
+.c-purple{color:var(--purple);--fg:var(--purple)}
+.mono{font-family:var(--mono)}
+.q4{display:flex;gap:46px;justify-content:center;margin-top:46px;font-size:34px}
+.q4 span{padding:8px 22px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft)}
+/* flujos en una línea */
+.flujo{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.flujo .ar,.proto .ar{color:var(--grey)}
+.tag{padding:4px 14px;border-radius:999px;border:2px solid currentColor;font-weight:400;white-space:nowrap}
+.b-var{color:var(--var)} .b-coef{color:var(--coef)} .b-const{color:var(--const)} .b-purple{color:var(--purple)} .b-alert{color:var(--alert)}
+/* tarjetas */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:18px 22px}
+.card .k{font:17px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+.card .v{font-size:30px;line-height:1.2;margin-bottom:8px}
+.card .s{font-size:21px;line-height:1.42;color:var(--ink)}
+/* tablas */
+.tb{border-collapse:collapse;width:100%;font-size:23px;color:var(--ink)}
+.tb th{font:16px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--grey);text-align:left;border-bottom:2px solid var(--grey-d);padding:8px 12px}
+.tb td{border-bottom:1px solid var(--line);padding:9px 12px;vertical-align:top}
+.tb tr.tot td{border-top:2px solid var(--grey-d);font-weight:700}
+.tb-mono td:nth-child(3){font:20px var(--mono);letter-spacing:.02em}
+.tb-mono td:nth-child(2){font:19px var(--mono);color:var(--grey)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:10px;vertical-align:0}
+/* pasos numerados */
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:10px}
+.paso{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;font-size:23px;line-height:1.42}
+.paso b:first-child{display:block;font:34px var(--serif);color:var(--var);margin-bottom:6px}
+/* protocolo en fila */
+.proto{display:flex;align-items:stretch;gap:12px}
+.proto > div:not(.ar){flex:1;background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-size:22px;line-height:1.35}
+.proto > div:first-child{flex:1.7}
+.proto .ar{display:flex;align-items:center;font-size:30px}
+.proto .k{font:15px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+.proto .s{font-size:17px;color:var(--grey)}
+/* receta en cuatro columnas */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.grid4 .col{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.grid4 .h{font-size:32px;margin-bottom:8px}
+.grid4 ul{margin:0;padding-left:20px;font-size:20.5px;line-height:1.38}
+.grid4 li{margin-bottom:7px}
+canvas.interactivo{pointer-events:auto;cursor:crosshair}
+.slide.clase.foco .el.pasado{opacity:.55}
+.valid .card{padding:14px 20px} .valid .v{font-size:25px;line-height:1.3;margin-bottom:6px} .valid .s{font-size:17px;color:var(--grey)}
+.tb-cmp{font-size:24px} .tb-cmp td{padding:8px 12px}
+.slide[data-label="Cómo: qPCR"] .tb td{padding:5px 12px} .slide[data-label="Cómo: qPCR"] .tb{font-size:21px} .slide[data-label="Cómo: qPCR"] .t-title{margin-bottom:18px}
+
+/* ===== Coloquio de práctica ===== */
+.fig{display:block;background:#fff;border-radius:12px;padding:10px;border:1.5px solid var(--line);max-width:100%}
+.fuente{font-size:16px;color:var(--grey);margin-top:6px}
+.two{display:flex;gap:44px;align-items:flex-start}
+.two > .izq{flex:1.35} .two > .der{flex:1}
+.stat{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:16px 22px;margin-bottom:16px}
+.stat .v{font:40px var(--serif);color:var(--var);line-height:1.1}
+.stat .s{font-size:21px;line-height:1.35;color:var(--ink)}
+.lista{font-size:26px;line-height:1.45;color:var(--ink);padding-left:28px;margin:0}
+.lista li{margin-bottom:12px}
+.def{border-left:4px solid var(--var);padding:6px 16px;background:var(--soft);border-radius:0 10px 10px 0;font-size:21px;line-height:1.42;color:var(--ink);margin-top:14px}
+.def b{color:var(--var)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.obj{display:flex;gap:18px;align-items:flex-start;background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:14px 20px;font-size:23px;line-height:1.4}
+.obj .n{font:34px var(--serif);color:var(--var);min-width:30px}
+.rombo{display:grid;grid-template-columns:1fr 1fr;gap:26px 90px;max-width:1000px;margin:0 auto;text-align:center}
+.rombo .card{font-size:24px}
+.refs{font-size:15px;line-height:1.36;color:var(--ink);padding-left:22px;margin:0}
+.refs li{margin-bottom:4px}
+.chip{display:inline-block;padding:4px 14px;border-radius:999px;border:2px solid currentColor;font-size:20px;margin:0 6px 6px 0}
+
+/* láminas sin título grande: el título secundario hace de encabezado */
+.slide.clase .cl-kicker.solo{font-size:24px;margin-bottom:26px}
+.paper{border:2px solid var(--var);border-radius:14px;padding:14px 20px;margin-bottom:16px;background:var(--bg)}
+.paper .pt{font-size:24px;line-height:1.3;font-style:italic;font-weight:700;color:var(--ink)}
+.paper .pr{font-size:17px;color:var(--grey);margin-top:6px}
+.fila{display:flex;gap:18px;align-items:center;background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:12px 18px;margin-bottom:12px;font-size:21px;line-height:1.3;color:var(--ink)}
+.fila .v{font:30px var(--serif);color:var(--var);min-width:205px}
+.stat .fuente{font-size:15px;margin-top:4px}
+
+/* ===== Wolbachia · sitio del semillero ===== */
+.autores{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 22px;max-width:1250px;margin:30px auto 0}
+.autores div{background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;font-size:27px;color:var(--ink)}
+.fig.grafo{width:830px;padding:6px 8px}
+.fig.grafo svg,.fig.grafo img{display:block;width:100%;height:auto}
+.fig.ecu{display:inline-block;padding:4px 22px;color:#111}
+.fig.ecu .katex-display{margin:6px 0}
+.fig.ecu .katex{font-size:1.45em}
+.tex.anexo{color:var(--ink)}
+.tex.anexo .katex-display{margin:0;text-align:left}
+.tex.anexo .katex{font-size:23px}
+.el.on .kx{animation:uFade .58s cubic-bezier(.22,.68,.3,1) both}
+.el.on.instant .kx{animation:none}
+svg.metodo{width:100%;height:auto}
+svg.metodo .pz{fill:#dbe8f6;stroke:#9db7d6}
+svg.metodo .pr{fill:#f6dcdc;stroke:#d9a6a6}
+svg.metodo .caja rect{fill:#ededed;stroke:#8d8d8d}
+svg.metodo .caja.dato rect{fill:#fff7d6;stroke:#c9a640}
+svg.metodo text{font:14px var(--sans,'Segoe UI',sans-serif);fill:#222;text-anchor:middle}
+svg.metodo .fl path{fill:none;stroke:#5b6b80;stroke-width:2;marker-end:url(#mt-f)}
+.linea-t{display:flex;justify-content:space-between;position:relative;margin:50px 40px 0;padding-top:34px}
+.linea-t::before{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:var(--grey-d)}
+.linea-t .hito{position:relative;flex:1;text-align:center;font-size:22px;color:var(--ink);padding:0 10px}
+.linea-t .hito::before{content:"";position:absolute;left:50%;top:-30px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);border:3px solid currentColor}
+.linea-t .hito .a{display:block;font:34px var(--serif);margin-bottom:6px;color:currentColor}
+.linea-t .hito.c-coef{color:var(--coef)} .linea-t .hito.c-alert{color:var(--alert)}
+.linea-t .hito span:not(.a){color:var(--ink)}
+.paso > span{display:block}
+#bar .btn.lang{font:600 14px var(--mono,monospace);letter-spacing:.08em;min-width:44px}
+#volver{position:fixed;left:14px;top:12px;z-index:50;font:15px var(--mono,monospace);color:var(--ink);text-decoration:none;background:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:border-color .2s,color .2s}
+#volver:hover{border-color:var(--var);color:var(--var)}
+
+.paso span b:first-child{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+
+/* Lámina de carga mundial: mapa grande arriba y las tres cifras en fila */
+.mapa-lay .mapa{width:1160px;margin:0 auto}
+.mapa-lay .mapa .fig{width:100%;padding:8px}
+.mapa-lay .mapa .fuente{margin-top:6px}
+.stats3{display:flex;gap:22px;margin-top:18px}
+.stats3 .stat{flex:1;margin:0;padding:12px 20px}
+.stats3 .stat .v{font-size:36px}
+.stats3 .stat .s{font-size:19px}
+/* Lámina de transmisión: figura más ancha que el texto */
+.two.ancha{gap:34px}
+.two.ancha > .izq{flex:2.6} .two.ancha > .der{flex:1}
+.two.ancha > .izq .fig{width:100%}
+/* Ayudas de lectura: cómo leer una figura, resumen de la lámina y leyenda de colores del grafo */
+.leer{border-left:4px solid var(--coef);padding:6px 14px;background:var(--soft);border-radius:0 10px 10px 0;font-size:17px;line-height:1.4;color:var(--ink);margin-top:12px}
+.leer b{color:var(--coef)}
+.resumen{margin-top:16px;padding:8px 16px;border:1.5px dashed var(--line);border-radius:10px;font-size:19px;line-height:1.4;color:var(--ink)}
+.resumen b{color:var(--const)}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;width:830px;font-size:14px;color:var(--grey)}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.leyenda span > i{display:inline-block;width:22px;height:3px;border-radius:2px}
+.leyenda span > i.dash{height:0;border-top:3px dashed;background:none}
+.leyenda span > i.dot{height:0;border-top:3px dotted;background:none}
+/* Pantalla completa de figuras */
+.zoom-w{position:relative;display:block}
+.zoom-b{position:absolute;width:30px;height:30px;border-radius:8px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.88);
+  color:#334;display:flex;align-items:center;justify-content:center;cursor:zoom-in;opacity:0;transition:opacity .2s;padding:0;z-index:5}
+.zoom-w:hover .zoom-b,.zoom-b:focus-visible{opacity:.9}
+@media (hover:none){.zoom-b{opacity:.55}}
+#zoom-ov{position:fixed;inset:0;z-index:1000;background:rgba(8,12,20,.92);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+#zoom-ov.on{display:flex}
+#zoom-ov .zc{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:2vh 2vw;box-sizing:border-box}
+#zoom-ov .zc > *{max-width:96vw;max-height:94vh;width:auto;height:auto;background:#fff;border-radius:10px;padding:10px;box-sizing:border-box;cursor:default}
+#zoom-ov .zc > svg{width:min(96vw,150vh);height:auto}
+#zoom-ov .zx{position:fixed;top:14px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+#zoom-ov .zx:hover{background:rgba(255,255,255,.25)}
+.zoom-w:has(> .el:not(.on)) .zoom-b{display:none}

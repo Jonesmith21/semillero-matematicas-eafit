@@ -1,0 +1,585 @@
+  <!-- ======================================================================
+       Deck: Wolbachia y dengue en Medellín · Semillero de Matemáticas EAFIT
+       Contenido: Wolbachia_PPTX.pptx + formato de inscripción a Universo Semilleros 2026.
+       Bilingüe: cada texto va dos veces, data-l="en" y data-l="es"; antes de que arranque el motor
+       se borra el idioma que no se muestra (inglés por defecto; botón EN/ES o tecla L).
+       Colores por concepto:
+         --var (azul)     modelo / lo que hicimos
+         --coef (naranja) datos observados
+         --const (verde)  Wolbachia
+         --alert (rojo)   advertencias / brote 2024
+       Fórmulas: <div class="tex" data-tex="..."> se pinta con KaTeX al cargar.
+       ====================================================================== -->
+
+  <!-- 0 · PORTADA -->
+  <section class="slide clase center" data-label="Title" data-label-es="Portada">
+    <p class="cl-kicker el m-fade" data-b="0" data-l="en">Mathematics Research Seedbed · Universidad EAFIT</p>
+    <p class="cl-kicker el m-fade" data-b="0" data-l="es">Semillero de Investigación en Matemáticas · Universidad EAFIT</p>
+    <h1 class="t-title el m-write" data-b="0" data-l="en" style="font-size:66px;max-width:1300px;margin:10px auto 22px">Can Colombia get rid of dengue?</h1>
+    <h1 class="t-title el m-write" data-b="0" data-l="es" style="font-size:66px;max-width:1300px;margin:10px auto 22px">¿Puede Colombia librarse del dengue?</h1>
+    <p class="t-lead el m-fade" data-b="0" data-l="en" style="font-size:30px;max-width:1200px;color:var(--grey)">A mathematical assessment of the effect of <i>Wolbachia</i> (<i>w</i>Mel strain) on dengue transmission in Medellín: calibration with documented interventions, identifiability and the limits of the model</p>
+    <p class="t-lead el m-fade" data-b="0" data-l="es" style="font-size:30px;max-width:1200px;color:var(--grey)">Evaluación matemática del efecto de <i>Wolbachia</i> (cepa <i>w</i>Mel) sobre la transmisión del dengue en Medellín: calibración con intervenciones documentadas, identificabilidad y límites del modelo</p>
+    <p class="el m-fade" data-b="1" data-l="en" style="margin-top:40px;font-size:28px">Speakers: John Brainer Restrepo Tobón &amp; Juan Pablo Peláez Montoya</p>
+    <p class="el m-fade" data-b="1" data-l="es" style="margin-top:40px;font-size:28px">Ponentes: John Brainer Restrepo Tobón y Juan Pablo Peláez Montoya</p>
+    <p class="t-small el m-fade" data-b="1" data-l="en" style="font-size:21px">Advisors: María Eugenia Puerta Yepes &amp; Daniel Rojas Díaz · Universo Semilleros 2026</p>
+    <p class="t-small el m-fade" data-b="1" data-l="es" style="font-size:21px">Docentes asesores: María Eugenia Puerta Yepes y Daniel Rojas Díaz · Universo Semilleros 2026</p>
+  </section>
+
+  <!-- 1 · AUTORES -->
+  <section class="slide clase center" data-label="Authors" data-label-es="Autores">
+    <p class="cl-kicker el m-fade" data-b="0" data-l="en">Research project · ongoing</p>
+    <p class="cl-kicker el m-fade" data-b="0" data-l="es">Proyecto de investigación · en curso</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">Project authors</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">Autores del proyecto</h2>
+    <div class="autores el m-fade" data-b="1">
+      <div>Daniel Rojas Díaz</div>
+      <div>María Eugenia Puerta Yepes</div>
+      <div>Águeda Lucia Valencia Deossa</div>
+      <div>Sebastián Mejía Arango</div>
+      <div>John Smith Ramírez Echeverry</div>
+      <div>John Brainer Restrepo Tobón</div>
+      <div>Juan Pablo Peláez Montoya</div>
+      <div>Andrés Restrepo Botero</div>
+      <div>Diego Gutiérrez Pérez</div>
+    </div>
+    <p class="t-small el m-fade" data-b="1" data-l="en" style="font-size:21px;margin-top:30px">School of Applied Sciences and Engineering · Universidad EAFIT, Medellín</p>
+    <p class="t-small el m-fade" data-b="1" data-l="es" style="font-size:21px;margin-top:30px">Escuela de Ciencias Aplicadas e Ingeniería · Universidad EAFIT, Medellín</p>
+  </section>
+
+  <!-- 2 · CONTEXTO: carga -->
+  <section class="slide clase" data-label="Context: burden" data-label-es="Contexto: carga" data-sec="0">
+    <p class="cl-kicker solo el m-fade" data-b="0" data-l="en">Introduction · the problem worldwide</p>
+    <p class="cl-kicker solo el m-fade" data-b="0" data-l="es">Introducción · el problema en el mundo</p>
+    <div class="mapa-lay">
+      <div class="mapa el m-fade" data-b="1">
+        <img class="fig" src="img/mapa-dengue.png" alt="World map of the probability of dengue occurrence">
+        <p class="fuente" data-l="en"><b>Figure 1.</b> Probability of dengue occurrence worldwide (green = low, red = high). Source: Bhatt et al., 2013, <i>Nature</i>.</p>
+        <p class="fuente" data-l="es"><b>Figura 1.</b> Probabilidad de ocurrencia del dengue en el mundo (verde = baja, rojo = alta). Fuente: Bhatt et al., 2013, <i>Nature</i>.</p>
+      </div>
+      <div class="stats3">
+        <div class="stat el m-fade" data-b="2"><div class="v">&gt; 40 %</div><div class="s" data-l="en">of the world's population lives in areas at risk (≈ 2.5 billion people)</div><div class="s" data-l="es">de la población mundial vive en zonas de riesgo (≈ 2 500 millones de personas)</div><div class="fuente" data-l="en"><i>WHO, dengue fact sheet, 2012</i></div><div class="fuente" data-l="es"><i>OMS, nota descriptiva sobre dengue, 2012</i></div></div>
+        <div class="stat el m-fade" data-b="3"><div class="v">390 M</div><div class="s" data-l="en">infections per year; 96 M of them symptomatic</div><div class="s" data-l="es">de infecciones al año; 96 M de ellas con síntomas</div><div class="fuente"><i>Bhatt et al., 2013, Nature 496: 504–507</i></div></div>
+        <div class="stat el m-fade" data-b="4"><div class="v" data-l="en">US$ 8.9 bn</div><div class="v" data-l="es">US$ 8.9 mil M</div><div class="s" data-l="en">global cost per year (95 % CI: 3.7 – 19.7 bn)</div><div class="s" data-l="es">de costo anual en el mundo (IC 95 %: 3.7 – 19.7 mil M)</div><div class="fuente"><i>Shepard et al., 2016, Lancet Infect Dis 16: 935–941</i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · CONTEXTO: ciclo -->
+  <section class="slide clase" data-label="Context: transmission" data-label-es="Contexto: transmisión" data-sec="0">
+    <p class="cl-kicker solo el m-fade" data-b="0" data-l="en">Introduction · how it spreads</p>
+    <p class="cl-kicker solo el m-fade" data-b="0" data-l="es">Introducción · cómo se transmite</p>
+    <div class="two ancha">
+      <div class="izq el m-fade" data-b="1">
+        <img class="fig" src="img/ciclo-dengue.png" alt="Mosquito life cycle and dengue transmission">
+        <p class="fuente" data-l="en"><b>Figure 2.</b> Mosquito life cycle and dengue transmission (figure in Spanish). Source: World Mosquito Program.</p>
+        <p class="fuente" data-l="es"><b>Figura 2.</b> Ciclo de vida del mosquito y contagio del dengue. Fuente: World Mosquito Program.</p>
+      </div>
+      <div class="der">
+        <p class="t-body el m-fade" data-b="2" data-l="en" style="font-size:20px">Dengue is the arboviral disease with the highest burden in Colombia, and it is carried by the <i>Aedes aegypti</i> mosquito.</p>
+        <p class="t-body el m-fade" data-b="2" data-l="es" style="font-size:20px">El dengue es la arbovirosis de mayor carga en Colombia y lo transmite el mosquito <i>Aedes aegypti</i>.</p>
+        <p class="t-body el m-fade" data-b="3" data-l="en" style="font-size:20px"><b class="c-var">Life cycle:</b> egg → larva → pupa in standing water (<b>aquatic</b> phase), then the flying adult.</p>
+        <p class="t-body el m-fade" data-b="3" data-l="es" style="font-size:20px"><b class="c-var">Ciclo de vida:</b> huevo → larva → pupa en agua estancada (fase <b>acuática</b>), y luego adulto que vuela.</p>
+        <p class="t-body el m-fade" data-b="4" data-l="en" style="font-size:20px"><b class="c-coef">Transmission:</b> a female bites an infected person, picks up the virus and passes it on to the next person she bites.</p>
+        <p class="t-body el m-fade" data-b="4" data-l="es" style="font-size:20px"><b class="c-coef">Contagio:</b> la hembra pica a una persona infectada, toma el virus y lo pasa a la siguiente persona que pica.</p>
+        <p class="t-small el m-fade" data-b="5" data-l="en" style="font-size:17px">The same mosquito also transmits Zika, chikungunya and yellow fever.</p>
+        <p class="t-small el m-fade" data-b="5" data-l="es" style="font-size:17px">El mismo mosquito transmite también zika, chikunguña y fiebre amarilla.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · CONTEXTO: control y Wolbachia -->
+  <section class="slide clase foco" data-label="Context: Wolbachia" data-label-es="Contexto: Wolbachia" data-sec="0">
+    <p class="cl-kicker" data-l="en">Introduction · control strategies</p>
+    <p class="cl-kicker" data-l="es">Introducción · estrategias de control</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">There are four ways to fight the vector; we focus on <i>Wolbachia</i></h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">Hay cuatro formas de control; nos enfocamos en <i>Wolbachia</i></h2>
+    <div class="two">
+      <div class="izq el m-fade" data-b="3">
+        <img class="fig" src="img/wolbachia-estrategias.png" alt="Population suppression and replacement with Wolbachia" style="max-height:470px">
+        <p class="fuente" data-l="en"><b>Figure 3.</b> Suppression (left) and replacement (right) of the mosquito population with <i>Wolbachia</i>. Source: Porter &amp; Sullivan, 2023, <i>Nature Reviews Microbiology</i>.</p>
+        <p class="fuente" data-l="es"><b>Figura 3.</b> Supresión (izq.) y reemplazo (der.) de la población de mosquitos con <i>Wolbachia</i>. Fuente: Porter y Sullivan, 2023, <i>Nature Reviews Microbiology</i>.</p>
+      </div>
+      <div class="der">
+        <div class="el m-fade" data-b="1" data-l="en" style="margin-bottom:16px">
+          <span class="chip" style="color:var(--grey)">Manual removal</span><span class="chip" style="color:var(--grey)">Insecticides</span><span class="chip c-const"><b>Wolbachia</b></span><span class="chip" style="color:var(--grey)">Vaccination</span>
+        </div>
+        <div class="el m-fade" data-b="1" data-l="es" style="margin-bottom:16px">
+          <span class="chip" style="color:var(--grey)">Remoción manual</span><span class="chip" style="color:var(--grey)">Insecticidas</span><span class="chip c-const"><b>Wolbachia</b></span><span class="chip" style="color:var(--grey)">Vacunación</span>
+        </div>
+        <div class="def el m-fade keep" data-b="2" data-l="en"><b><i>Wolbachia</i>:</b> a maternally inherited bacterium that lives inside the cells of many insects. The <i>w</i>Mel strain, placed in <i>Aedes aegypti</i>, lowers its ability to transmit the virus.</div>
+        <div class="def el m-fade keep" data-b="2" data-l="es"><b><i>Wolbachia</i>:</b> bacteria de transmisión materna que vive dentro de las células de muchos insectos. La cepa <i>w</i>Mel, puesta en <i>Aedes aegypti</i>, reduce su capacidad de transmitir el virus.</div>
+        <div class="def el m-fade keep" data-b="4" data-l="en"><b>Cytoplasmic incompatibility:</b> when a male with <i>Wolbachia</i> mates with a female without it, the eggs do not hatch. Carrier females gain a reproductive edge and the bacterium spreads by itself through the wild population (population replacement).</div>
+        <div class="def el m-fade keep" data-b="4" data-l="es"><b>Incompatibilidad citoplasmática:</b> si un macho con <i>Wolbachia</i> se cruza con una hembra sin ella, los huevos no eclosionan. Las hembras portadoras ganan ventaja reproductiva y la bacteria se extiende sola en la población silvestre (reemplazo poblacional).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · CONTEXTO: lo que condiciona el éxito -->
+  <section class="slide clase" data-label="Context: three conditions" data-label-es="Contexto: tres condiciones" data-sec="0">
+    <p class="cl-kicker" data-l="en">Introduction · biological framework</p>
+    <p class="cl-kicker" data-l="es">Introducción · marco biológico</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">Three phenomena decide whether the strategy succeeds</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">Tres fenómenos deciden si la estrategia funciona</h2>
+    <div class="grid3" style="margin-top:20px">
+      <div class="card el m-fade" data-b="1"><div class="k" data-l="en">Inheritance</div><div class="k" data-l="es">Herencia</div><div class="v" data-l="en">Imperfect maternal transmission</div><div class="v" data-l="es">Transmisión materna imperfecta</div><div class="s" data-l="en">Not every offspring of a carrier female inherits the bacterium.</div><div class="s" data-l="es">No toda la descendencia de una hembra portadora hereda la bacteria.</div><div class="fuente">Adekunle et al., 2019</div></div>
+      <div class="card el m-fade" data-b="2"><div class="k" data-l="en">Persistence</div><div class="k" data-l="es">Persistencia</div><div class="v" data-l="en">Loss of the infection</div><div class="v" data-l="es">Pérdida de la infección</div><div class="s" data-l="en">A mosquito that carries <i>Wolbachia</i> can lose it during its life.</div><div class="s" data-l="es">Un mosquito que lleva <i>Wolbachia</i> puede perderla durante su vida.</div><div class="fuente">Adekunle et al., 2019</div></div>
+      <div class="card el m-fade" data-b="3"><div class="k" data-l="en">Climate</div><div class="k" data-l="es">Clima</div><div class="v c-alert" data-l="en">Thermal sensitivity</div><div class="v c-alert" data-l="es">Sensibilidad térmica</div><div class="s" data-l="en">The density and frequency of <i>w</i>Mel fluctuate with temperature, which matters in the climate of the Aburrá Valley.</div><div class="s" data-l="es">La densidad y la frecuencia de <i>w</i>Mel fluctúan con la temperatura, algo relevante en el clima del Valle de Aburrá.</div><div class="fuente">Ross et al., 2020</div></div>
+    </div>
+    <p class="t-small el m-fade" data-b="4" data-l="en" style="font-size:21px;margin-top:30px">A useful model must therefore couple humans and mosquitoes, include climate, represent mosquitoes with and without <i>Wolbachia</i> (with inheritance and loss), and be calibrated rigorously against real data.</p>
+    <p class="t-small el m-fade" data-b="4" data-l="es" style="font-size:21px;margin-top:30px">Por eso un modelo útil debe acoplar humanos y mosquitos, incluir el clima, representar mosquitos con y sin <i>Wolbachia</i> (con herencia y pérdida) y calibrarse con rigor frente a datos reales.</p>
+  </section>
+
+  <!-- 5b · CONTEXTO: marco matemático -->
+  <section class="slide clase" data-label="Context: mathematical framework" data-label-es="Contexto: marco matemático" data-sec="0">
+    <p class="cl-kicker" data-l="en">Introduction · mathematical framework</p>
+    <p class="cl-kicker" data-l="es">Introducción · marco matemático</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">A model splits the population into groups and counts how many move between them</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">Un modelo divide la población en grupos y cuenta cuántos pasan de uno a otro</h2>
+    <div class="grid3" style="margin-top:20px">
+      <div class="card el m-fade" data-b="1"><div class="k" data-l="en">Compartments</div><div class="k" data-l="es">Compartimentos</div><div class="v" data-l="en">Groups and flows</div><div class="v" data-l="es">Grupos y flujos</div><div class="s" data-l="en">People are classed as susceptible (S), infected (I) or recovered (R). The model tracks how many are in each class and how many move from one to the next.</div><div class="s" data-l="es">Las personas se clasifican en susceptibles (S), infectadas (I) o recuperadas (R). El modelo sigue cuántas hay en cada clase y cuántas pasan de una a otra.</div></div>
+      <div class="card el m-fade" data-b="2"><div class="k" data-l="en">Vector-borne</div><div class="k" data-l="es">Transmisión por vector</div><div class="v" data-l="en">Two coupled populations</div><div class="v" data-l="es">Dos poblaciones acopladas</div><div class="s" data-l="en">Dengue needs the mosquito, so the model follows humans <b>and</b> mosquitoes, each with its own births, deaths and infections, linked by the bites.</div><div class="s" data-l="es">El dengue necesita al mosquito, así que el modelo sigue a humanos <b>y</b> mosquitos, cada uno con sus nacimientos, muertes e infecciones, unidos por las picaduras.</div></div>
+      <div class="card el m-fade" data-b="3"><div class="k" data-l="en">Time</div><div class="k" data-l="es">Tiempo</div><div class="v" data-l="en">Continuous or discrete</div><div class="v" data-l="es">Continuo o discreto</div><div class="s" data-l="en">Differential equations change the groups instant by instant; difference equations jump week by week. Since surveillance reports cases <b>per epidemiological week</b>, the discrete version fits the data naturally.</div><div class="s" data-l="es">Las ecuaciones diferenciales cambian los grupos instante a instante; las ecuaciones en diferencias saltan semana a semana. Como la vigilancia reporta casos <b>por semana epidemiológica</b>, la versión discreta encaja con los datos.</div></div>
+    </div>
+    <div class="el m-fade" data-b="4" style="text-align:center;margin-top:20px">
+      <div class="fig ecu" data-l="en"><div class="tex" data-tex="\underbrace{S(k+1)}_{\text{next week}}=\underbrace{S(k)}_{\text{this week}}-\underbrace{\text{new infections}(k)}_{\text{leave } S}"></div></div>
+      <div class="fig ecu" data-l="es"><div class="tex" data-tex="\underbrace{S(k+1)}_{\text{próxima semana}}=\underbrace{S(k)}_{\text{esta semana}}-\underbrace{\text{nuevas infecciones}(k)}_{\text{salen de } S}"></div></div>
+    </div>
+    <p class="resumen el m-fade" data-b="5" data-l="en"><b>In short:</b> the model is a set of rules that, given how many humans and mosquitoes are in each group this week, computes how many there will be next week.</p>
+    <p class="resumen el m-fade" data-b="5" data-l="es"><b>En resumen:</b> el modelo es un conjunto de reglas que, sabiendo cuántos humanos y mosquitos hay en cada grupo esta semana, calcula cuántos habrá la siguiente.</p>
+  </section>
+
+  <!-- 6 · PROBLEMA: liberaciones -->
+  <section class="slide clase foco" data-label="Problem: the releases" data-label-es="Problema: las liberaciones" data-sec="1">
+    <p class="cl-kicker" data-l="en">Problem statement</p>
+    <p class="cl-kicker" data-l="es">Planteamiento del problema</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en"><i>Wolbachia</i> mosquitoes were released in the Aburrá Valley from 2015 on</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">Desde 2015 se liberaron mosquitos con <i>Wolbachia</i> en el Valle de Aburrá</h2>
+    <div class="two">
+      <div class="izq el m-fade" data-b="1">
+        <img class="fig" src="img/velez-articulo.png" alt="Paper: large-scale releases of wMel in Bello, Medellín and Itagüí" style="width:430px">
+        <p class="fuente" style="margin:4px 0 12px" data-l="en"><b>Figure 4.</b> Paper on the <i>w</i>Mel releases in Bello, Medellín and Itagüí. Source: Vélez et al., 2023.</p>
+        <p class="fuente" style="margin:4px 0 12px" data-l="es"><b>Figura 4.</b> Artículo sobre las liberaciones de <i>w</i>Mel en Bello, Medellín e Itagüí. Fuente: Vélez et al., 2023.</p>
+        <img class="fig" src="img/velez-incidencia.png" alt="Dengue incidence and area covered by Wolbachia, 2008–2023">
+        <p class="fuente" data-l="en"><b>Figure 5.</b> Dengue incidence per 100 000 inhabitants (line) and area covered by <i>Wolbachia</i> in km² (blue), 2008–2023. Source: Vélez et al., 2023.</p>
+        <p class="fuente" data-l="es"><b>Figura 5.</b> Incidencia de dengue por 100 000 hab. (línea) y área cubierta por <i>Wolbachia</i> en km² (azul), 2008–2023. Fuente: Vélez et al., 2023.</p>
+      </div>
+      <div class="der">
+        <p class="t-body el m-fade" data-b="2" data-l="en" style="font-size:25px">Colombia was one of the first countries to take this technology to city scale. After the releases, cases fell. But that alone does not prove the cause.</p>
+        <p class="t-body el m-fade" data-b="2" data-l="es" style="font-size:25px">Colombia fue uno de los primeros países en llevar esta tecnología a escala urbana. Después de las liberaciones los casos bajaron. Pero eso solo no prueba la causa.</p>
+        <ul class="lista">
+          <li class="el m-fade keep" data-b="3" data-l="en">Is <i>Wolbachia</i> really useful?</li>
+          <li class="el m-fade keep" data-b="3" data-l="es">¿Es <i>Wolbachia</i> realmente útil?</li>
+          <li class="el m-fade keep" data-b="4" data-l="en">Is there mathematical evidence that it works?</li>
+          <li class="el m-fade keep" data-b="4" data-l="es">¿Hay evidencia matemática de que funciona?</li>
+          <li class="el m-fade keep" data-b="5" data-l="en">Can it be used all over Colombia?</li>
+          <li class="el m-fade keep" data-b="5" data-l="es">¿Se puede usar en toda Colombia?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · PROBLEMA: contrafactual -->
+  <section class="slide clase" data-label="Problem: a counterfactual" data-label-es="Problema: un contrafactual" data-sec="1">
+    <p class="cl-kicker" data-l="en">Problem statement · why the data are not enough</p>
+    <p class="cl-kicker" data-l="es">Planteamiento del problema · por qué no bastan los datos</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">The effect cannot be read directly from the data: it needs a counterfactual</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">El efecto no se lee directo de los datos: hace falta un contrafactual</h2>
+    <div class="two" style="align-items:center">
+      <div class="izq">
+        <div class="fila el m-fade" data-b="1"><span class="v c-coef">120.1 → 24.2</span><span data-l="en">mean weekly mild dengue cases in Medellín, before vs. after the releases</span><span data-l="es">promedio de casos leves semanales en Medellín, antes y después de las liberaciones</span></div>
+        <p class="t-body el m-fade" data-b="2" data-l="en" style="font-size:24px;margin-top:20px">Attributing that drop entirely to <i>Wolbachia</i> would be hasty: the same period was shaped by other factors.</p>
+        <p class="t-body el m-fade" data-b="2" data-l="es" style="font-size:24px;margin-top:20px">Atribuir esa reducción íntegramente a <i>Wolbachia</i> sería precipitado: el mismo periodo estuvo afectado por otros factores.</p>
+        <div class="el m-fade" data-b="3" data-l="en" style="margin-top:8px"><span class="chip c-alert">El Niño–Southern Oscillation</span><span class="chip c-alert">Fumigation campaigns</span><span class="chip c-alert">COVID-19</span><span class="chip c-alert">Changing serotypes</span></div>
+        <div class="el m-fade" data-b="3" data-l="es" style="margin-top:8px"><span class="chip c-alert">El Niño–Oscilación del Sur</span><span class="chip c-alert">Campañas de fumigación</span><span class="chip c-alert">COVID-19</span><span class="chip c-alert">Cambio de serotipos</span></div>
+      </div>
+      <div class="der">
+        <div class="def el m-fade keep" data-b="4" data-l="en" style="font-size:23px"><b>Counterfactual:</b> an estimate of what would have happened <i>without</i> the intervention. A simple before/after comparison does not give it; a mathematical model calibrated with real data builds it explicitly and quantifies its uncertainty.</div>
+        <div class="def el m-fade keep" data-b="4" data-l="es" style="font-size:23px"><b>Contrafactual:</b> estimar qué habría ocurrido <i>sin</i> la intervención. La comparación antes/después no lo da; un modelo matemático calibrado con datos reales lo construye de forma explícita y cuantifica su incertidumbre.</div>
+        <p class="t-small el m-fade" data-b="5" data-l="en" style="font-size:20px;margin-top:18px">Colombia has a rare advantage: fourteen years of weekly surveillance in cities where the intervention actually took place.</p>
+        <p class="t-small el m-fade" data-b="5" data-l="es" style="font-size:20px;margin-top:18px">Colombia tiene una ventaja poco frecuente: catorce años de vigilancia semanal en ciudades donde la intervención efectivamente se aplicó.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · JUSTIFICACIÓN -->
+  <section class="slide clase" data-label="Justification" data-label-es="Justificación" data-sec="1">
+    <p class="cl-kicker solo el m-fade" data-b="0" data-l="en">Justification</p>
+    <p class="cl-kicker solo el m-fade" data-b="0" data-l="es">Justificación</p>
+    <div class="grid2" style="gap:30px">
+      <div>
+        <div class="paper el m-fade" data-b="1"><div class="pt">«The Epidemiological Impact of Dengue in Colombia: A Systematic Review»</div><div class="pr">Rodríguez-Morales et al. · <i>Am J Trop Med Hyg</i>, 2024 · 112(1): 182–188</div></div>
+        <div class="fila el m-fade" data-b="2"><span class="v" data-l="en">Hyperendemic</span><span class="v" data-l="es">Hiperendémico</span><span data-l="en">all 4 virus serotypes circulate at the same time</span><span data-l="es">circulan a la vez los 4 serotipos del virus</span></div>
+        <div class="fila el m-fade" data-b="2"><span class="v">&gt; 750 000</span><span data-l="en">dengue cases reported between 2012 and 2020</span><span data-l="es">casos de dengue reportados entre 2012 y 2020</span></div>
+        <div class="fila el m-fade" data-b="2"><span class="v" data-l="en">Not enough</span><span class="v" data-l="es">Insuficiente</span><span data-l="en">current control has not been able to prevent infection</span><span data-l="es">el control actual no ha bastado para prevenir la infección</span></div>
+      </div>
+      <div>
+        <div class="paper el m-fade" data-b="3"><div class="pt">«Cost of dengue in Colombia: A systematic review»</div><div class="pr">Rodríguez-Morales et al. · <i>PLoS Negl Trop Dis</i>, 2024 · e0012718</div></div>
+        <div class="fila el m-fade" data-b="4"><span class="v">US$ 135</span><span data-l="en">direct medical cost per outpatient case</span><span data-l="es">costo médico directo por caso ambulatorio</span></div>
+        <div class="fila el m-fade" data-b="4"><span class="v">US$ 823</span><span data-l="en">direct medical cost per hospitalized case</span><span data-l="es">costo médico directo por caso hospitalizado</span></div>
+        <div class="fila el m-fade" data-b="4"><span class="v">US$ 159.6 M</span><span data-l="en">total cost of dengue in Colombia every year</span><span data-l="es">costo total del dengue en Colombia cada año</span></div>
+        <p class="fuente el m-fade" data-b="4" data-l="en"><i>Figures from Shepard et al. (2016) gathered in the review, in 2013 US dollars.</i></p>
+        <p class="fuente el m-fade" data-b="4" data-l="es"><i>Cifras de Shepard et al. (2016) reunidas en la revisión, en dólares de 2013.</i></p>
+      </div>
+    </div>
+    <p class="t-body el m-fade" data-b="5" data-l="en" style="font-size:22px;margin-top:18px">Several countries must decide whether to adopt <i>Wolbachia</i> as dengue-control policy. We aim to add <b>independent</b> evidence on its real usefulness: implement it, scale it up, or first resolve the open doubts.</p>
+    <p class="t-body el m-fade" data-b="5" data-l="es" style="font-size:22px;margin-top:18px">Varios países deben decidir si adoptan <i>Wolbachia</i> como política de control del dengue. Buscamos aportar evidencia <b>independiente</b> sobre su utilidad real: implementarla, ampliarla o resolver antes las dudas que persisten.</p>
+  </section>
+
+  <!-- 9 · OBJETIVO GENERAL -->
+  <section class="slide clase center" data-label="General objective" data-label-es="Objetivo general" data-sec="2">
+    <p class="cl-kicker el m-fade" data-b="0" data-l="en">General objective</p>
+    <p class="cl-kicker el m-fade" data-b="0" data-l="es">Objetivo general</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en" style="font-size:40px;line-height:1.35;max-width:1150px;margin:10px auto">To estimate the effect and prevalence of <i class="c-const">Wolbachia</i> in Colombian cities from <span class="c-coef">real data</span> and <span class="c-var">epidemiological modelling</span>, in order to identify its sensitivity to climatic conditions and to implementation policies.</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es" style="font-size:40px;line-height:1.35;max-width:1150px;margin:10px auto">Estimar el efecto y la prevalencia de <i class="c-const">Wolbachia</i> en ciudades de Colombia a partir de <span class="c-coef">datos reales</span> y <span class="c-var">modelado epidemiológico</span>, para identificar su sensibilidad a las condiciones climáticas y a las políticas de implementación.</h2>
+    <p class="t-small el m-fade" data-b="1" data-l="en" style="font-size:21px;margin-top:26px"><b style="color:var(--ink)">Prevalence:</b> the fraction of mosquitoes that carry the bacterium.</p>
+    <p class="t-small el m-fade" data-b="1" data-l="es" style="font-size:21px;margin-top:26px"><b style="color:var(--ink)">Prevalencia:</b> fracción de mosquitos que llevan la bacteria.</p>
+  </section>
+
+  <!-- 10 · OBJETIVOS ESPECÍFICOS -->
+  <section class="slide clase foco" data-label="Specific objectives" data-label-es="Objetivos específicos" data-sec="2">
+    <p class="cl-kicker" data-l="en">Specific objectives</p>
+    <p class="cl-kicker" data-l="es">Objetivos específicos</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">Four steps: model, calibrate, measure the uncertainty and compare</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">Cuatro pasos: modelar, calibrar, medir la incertidumbre y comparar</h2>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="obj el m-fade" data-b="1"><span class="n">1</span><span data-l="en">Propose a <b>discrete-time compartmental model</b> of the joint human–vector dynamics that includes <i>Wolbachia</i> and environmental variables.</span><span data-l="es">Proponer un <b>modelo compartimental en tiempo discreto</b> para la dinámica humano–vector que incluya <i>Wolbachia</i> y variables ambientales.</span></div>
+      <div class="obj el m-fade" data-b="2"><span class="n">2</span><span data-l="en"><b>Calibrate</b> the model with public data (SIVIGILA, IDEAM, DANE, NOAA), explicitly including the documented vector-control campaigns in the city.</span><span data-l="es"><b>Calibrar</b> el modelo con datos públicos (SIVIGILA, IDEAM, DANE, NOAA), incorporando explícitamente las campañas de control vectorial documentadas en la ciudad.</span></div>
+      <div class="obj el m-fade" data-b="3"><span class="n">3</span><span data-l="en"><b>Quantify the uncertainty</b> of the estimated parameters and assess their <b>identifiability</b>.</span><span data-l="es"><b>Cuantificar la incertidumbre</b> de los parámetros estimados y evaluar su <b>identificabilidad</b>.</span></div>
+      <div class="obj el m-fade" data-b="4"><span class="n">4</span><span data-l="en">Estimate the effect of the releases with <b>counterfactual scenarios</b> and compare the simulated <i>Wolbachia</i> prevalence with the one measured in the field.</span><span data-l="es">Estimar el efecto de las liberaciones con <b>escenarios contrafactuales</b> y contrastar la prevalencia de <i>Wolbachia</i> simulada con la medida en campo.</span></div>
+    </div>
+    <p class="t-small el m-fade keep" data-b="5" data-l="en" style="font-size:19px;margin-top:16px"><b style="color:var(--ink)">Identifiable:</b> the data are enough to pin down the value of the parameter.</p>
+    <p class="t-small el m-fade keep" data-b="5" data-l="es" style="font-size:19px;margin-top:16px"><b style="color:var(--ink)">Identificable:</b> los datos alcanzan para fijar el valor del parámetro.</p>
+  </section>
+
+  <!-- 11 · DATOS -->
+  <section class="slide clase" data-label="Data" data-label-es="Datos" data-sec="3">
+    <p class="cl-kicker" data-l="en">Methodology · data, all public</p>
+    <p class="cl-kicker" data-l="es">Metodología · datos, todos públicos</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">Weekly series for Medellín, 2010–2024: 769 weeks</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">Series semanales de Medellín, 2010–2024: 769 semanas</h2>
+    <table class="tb" style="font-size:25px">
+      <tr data-l="en"><th>Data</th><th>Source</th></tr>
+      <tr data-l="es"><th>Dato</th><th>Fuente</th></tr>
+      <tr class="el m-fade" data-b="1" data-l="en"><td>Reported cases of dengue and severe dengue</td><td>SIVIGILA · National Institute of Health</td></tr>
+      <tr class="el m-fade" data-b="1" data-l="es"><td>Casos notificados de dengue y dengue grave</td><td>SIVIGILA · Instituto Nacional de Salud</td></tr>
+      <tr class="el m-fade" data-b="2" data-l="en"><td>Mean temperature and precipitation</td><td>IDEAM</td></tr>
+      <tr class="el m-fade" data-b="2" data-l="es"><td>Temperatura media y precipitación</td><td>IDEAM</td></tr>
+      <tr class="el m-fade" data-b="3" data-l="en"><td>Population</td><td>DANE</td></tr>
+      <tr class="el m-fade" data-b="3" data-l="es"><td>Población</td><td>DANE</td></tr>
+      <tr class="el m-fade" data-b="4" data-l="en"><td>ONI index (El Niño / La Niña)</td><td>NOAA Climate Prediction Center</td></tr>
+      <tr class="el m-fade" data-b="4" data-l="es"><td>Índice ONI (fenómeno de El Niño / La Niña)</td><td>NOAA Climate Prediction Center</td></tr>
+      <tr class="el m-fade" data-b="5" data-l="en"><td><i>Wolbachia</i> prevalence in mosquitoes</td><td>Published entomological screening (Vélez et al., 2023)</td></tr>
+      <tr class="el m-fade" data-b="5" data-l="es"><td>Prevalencia de <i>Wolbachia</i> en los mosquitos</td><td>Tamizaje entomológico publicado (Vélez et al., 2023)</td></tr>
+    </table>
+    <p class="t-small el m-fade" data-b="6" data-l="en" style="font-size:20px;margin-top:18px">Municipal chikungunya and Zika series were also recovered, to characterize the city's arboviral response period.</p>
+    <p class="t-small el m-fade" data-b="6" data-l="es" style="font-size:20px;margin-top:18px">También se recuperaron series municipales de chikunguña y zika, para caracterizar el periodo de respuesta arboviral de la ciudad.</p>
+  </section>
+
+  <!-- 12 · METODOLOGÍA -->
+  <section class="slide clase" data-label="Methodology" data-label-es="Metodología" data-sec="3">
+    <p class="cl-kicker solo el m-fade" data-b="0" data-l="en">Methodology · workflow</p>
+    <p class="cl-kicker solo el m-fade" data-b="0" data-l="es">Metodología · ruta de trabajo</p>
+    <div class="two">
+      <div class="izq el m-fade" data-b="1">
+        <svg class="fig metodo" viewBox="0 0 690 430" role="img" aria-label="Methodology workflow">
+          <defs><marker id="mt-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#5b6b80"/></marker></defs>
+          <rect x="245" y="10" width="435" height="120" rx="10" class="pz"/>
+          <rect x="125" y="150" width="420" height="270" rx="10" class="pr"/>
+          <g class="caja"><rect x="10" y="12" width="195" height="48" rx="6"/><text x="107" y="42" data-l="en">Natural history of the disease</text><text x="107" y="42" data-l="es">Historia natural de la enfermedad</text></g>
+          <g class="caja"><rect x="10" y="74" width="195" height="44" rx="6"/><text x="107" y="101" data-l="en">Dimensional analysis</text><text x="107" y="101" data-l="es">Análisis dimensional</text></g>
+          <g class="caja"><rect x="265" y="44" width="180" height="50" rx="6"/><text x="355" y="74" data-l="en">Equilibrium points</text><text x="355" y="74" data-l="es">Puntos de equilibrio</text></g>
+          <g class="caja"><rect x="490" y="22" width="175" height="40" rx="6"/><text x="577" y="47" data-l="en">Stability analysis</text><text x="577" y="47" data-l="es">Análisis de estabilidad</text></g>
+          <g class="caja"><rect x="490" y="76" width="175" height="40" rx="6"/><text x="577" y="101" data-l="en">R₀ and Rₜ</text><text x="577" y="101" data-l="es">Cálculo de R₀ y Rₜ</text></g>
+          <g class="caja"><rect x="205" y="170" width="170" height="48" rx="6"/><text x="290" y="199" data-l="en">Model formulation</text><text x="290" y="199" data-l="es">Planteamiento del modelo</text></g>
+          <g class="caja"><rect x="355" y="245" width="180" height="54" rx="6"/><text x="445" y="267" data-l="en">Sensitivity and</text><text x="445" y="287" data-l="en">uncertainty analysis</text><text x="445" y="267" data-l="es">Análisis de sensibilidad</text><text x="445" y="287" data-l="es">e incertidumbre</text></g>
+          <g class="caja"><rect x="355" y="345" width="180" height="48" rx="6"/><text x="445" y="374" data-l="en">Parameter estimation</text><text x="445" y="374" data-l="es">Estimación de parámetros</text></g>
+          <g class="caja"><rect x="145" y="330" width="170" height="54" rx="6"/><text x="230" y="353" data-l="en">Identifiability</text><text x="230" y="373" data-l="en">analysis</text><text x="230" y="353" data-l="es">Análisis de</text><text x="230" y="373" data-l="es">identificabilidad</text></g>
+          <g class="caja dato"><rect x="575" y="300" width="105" height="42" rx="6"/><text x="627" y="326" data-l="en">Real data</text><text x="627" y="326" data-l="es">Datos reales</text></g>
+          <g class="fl">
+            <path d="M205,36 C240,40 250,120 262,168"/>
+            <path d="M205,96 C230,110 240,140 255,168"/>
+            <path d="M330,170 C340,120 300,90 263,72"/>
+            <path d="M445,69 C470,69 470,42 488,42"/>
+            <path d="M445,69 C470,69 470,96 488,96"/>
+            <path d="M375,194 C430,190 450,215 448,243"/>
+            <path d="M445,299 L445,343"/>
+            <path d="M355,370 C330,372 320,370 317,362"/>
+            <path d="M175,330 C150,290 160,230 203,200"/>
+            <path d="M575,321 C560,321 550,300 537,280"/>
+            <path d="M575,321 C560,321 550,350 537,365"/>
+          </g>
+        </svg>
+        <p class="fuente" data-l="en"><b>Figure 6.</b> Methodological route: from the formulation of the model to sensitivity, identifiability and parameter estimation with real data; the cycle repeats until the model is fit for purpose.</p>
+        <p class="fuente" data-l="es"><b>Figura 6.</b> Ruta metodológica: del planteamiento del modelo al análisis de sensibilidad, identificabilidad y estimación de parámetros con datos reales; el ciclo se repite hasta que el modelo es idóneo.</p>
+      </div>
+      <div class="der">
+        <p class="t-body el m-fade" data-b="2" data-l="en" style="font-size:22px;line-height:1.45">Quantitative research: mathematical modelling and analysis of observational data, with a longitudinal design on weekly series.</p>
+        <p class="t-body el m-fade" data-b="2" data-l="es" style="font-size:22px;line-height:1.45">Investigación cuantitativa: modelado matemático y análisis de datos observacionales, con diseño longitudinal sobre series semanales.</p>
+        <div class="leer el m-fade" data-b="2" data-l="en"><b>How to read Figure 6:</b> the top box is the theory (equilibria, stability, R₀); the bottom box is the loop with data. The model is formulated, tested for sensitivity, fitted and checked for identifiability; if something fails, it goes back to the formulation.</div>
+        <div class="leer el m-fade" data-b="2" data-l="es"><b>Cómo leer la Figura 6:</b> el recuadro de arriba es la teoría (equilibrios, estabilidad, R₀); el de abajo es el ciclo con datos. Se plantea el modelo, se prueba su sensibilidad, se ajusta y se revisa su identificabilidad; si algo falla, se vuelve al planteamiento.</div>
+        <img class="fig el m-fade" data-b="3" src="img/lizarralde-articulo.png" alt="Paper by Lizarralde-Bejarano et al., 2020" style="width:360px;margin-top:10px">
+        <p class="fuente el m-fade" data-b="3" data-l="en"><b>Figure 7.</b> The group's earlier paper with sensitivity, uncertainty and identifiability analyses and parameter estimation on real data from Bello (Antioquia). Source: Lizarralde-Bejarano et al., 2020, <i>PLoS ONE</i>.</p>
+        <p class="fuente el m-fade" data-b="3" data-l="es"><b>Figura 7.</b> Artículo previo del grupo con análisis de sensibilidad, incertidumbre e identificabilidad y estimación de parámetros con datos reales de Bello (Antioquia). Fuente: Lizarralde-Bejarano et al., 2020, <i>PLoS ONE</i>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · ENTRADAS Y SALIDAS -->
+  <section class="slide clase" data-label="Inputs and outputs" data-label-es="Entradas y salidas" data-sec="3">
+    <p class="cl-kicker" data-l="en">Methodology · what goes in and what comes out</p>
+    <p class="cl-kicker" data-l="es">Metodología · qué entra y qué sale</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">Climate and releases go in; the weekly case curve comes out</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">Entran clima y liberaciones; sale la curva de casos semanales</h2>
+    <div class="two">
+      <div class="izq el m-fade" data-b="1">
+        <img class="fig" src="img/entradas-salidas.png" alt="Inputs, model components and outputs" style="max-height:520px">
+        <p class="fuente" data-l="en"><b>Figure 8.</b> Inputs (<i>Entradas</i>), model components (Comp. 1: mosquitoes; Comp. 2: humans) and output (<i>Salidas</i>: weekly cases). Own work with images from WHO/Al Jazeera, Porter &amp; Sullivan (2023) and <i>Theor. Appl. Climatol.</i> (2022).</p>
+        <p class="fuente" data-l="es"><b>Figura 8.</b> Entradas, componentes del modelo (Comp. 1: mosquitos; Comp. 2: humanos) y salida (casos semanales). Elaboración propia con imágenes de OMS/Al Jazeera, Porter y Sullivan (2023) y <i>Theor. Appl. Climatol.</i> (2022).</p>
+      </div>
+      <div class="der">
+        <p class="t-body el m-fade" data-b="2" data-l="en" style="font-size:24px"><b class="c-coef">Inputs:</b> temperature, precipitation and the ONI index drive the vector; the releases of <i>Wolbachia</i> mosquitoes enter as an intervention.</p>
+        <p class="t-body el m-fade" data-b="2" data-l="es" style="font-size:24px"><b class="c-coef">Entradas:</b> temperatura, precipitación e índice ONI gobiernan al vector; las liberaciones de mosquitos con <i>Wolbachia</i> entran como intervención.</p>
+        <p class="t-body el m-fade" data-b="3" data-l="en" style="font-size:24px"><b class="c-var">Components:</b> the mosquito population (with and without the bacterium) and the human population.</p>
+        <p class="t-body el m-fade" data-b="3" data-l="es" style="font-size:24px"><b class="c-var">Componentes:</b> la población de mosquitos (con y sin la bacteria) y la población humana.</p>
+        <p class="t-body el m-fade" data-b="4" data-l="en" style="font-size:24px"><b class="c-var">Outputs:</b> three series fitted at once: mild dengue cases, cumulative severe dengue and <i>Wolbachia</i> prevalence in the mosquito.</p>
+        <p class="t-body el m-fade" data-b="4" data-l="es" style="font-size:24px"><b class="c-var">Salidas:</b> tres series ajustadas a la vez: casos de dengue leve, dengue grave acumulado y prevalencia de <i>Wolbachia</i> en el mosquito.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · MODELO -->
+  <section class="slide clase foco" data-label="The model" data-label-es="El modelo" data-sec="4">
+    <p class="cl-kicker" data-l="en">Results · the model</p>
+    <p class="cl-kicker" data-l="es">Resultados · el modelo</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">The model follows humans and mosquitoes, with and without <i>Wolbachia</i>, week by week</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">El modelo sigue semana a semana a humanos y mosquitos con y sin <i>Wolbachia</i></h2>
+    <div style="display:flex;gap:26px;align-items:flex-start">
+      <div class="el m-fade keep" data-b="1" style="flex:none">
+        <div class="fig grafo"><img src="img/grafo.png" alt="Human–mosquito compartment graph, with and without Wolbachia"></div>
+        <p class="fuente" style="margin-top:4px" data-l="en"><b>Figure 9.</b> Compartment graph of the human–mosquito model, with and without <i>Wolbachia</i>.</p>
+        <p class="fuente" style="margin-top:4px" data-l="es"><b>Figura 9.</b> Grafo de compartimentos del modelo humano–mosquito, con y sin <i>Wolbachia</i>.</p>
+        <div class="leyenda el m-fade keep" data-b="1" data-l="en"><span><i style="background:#22668D"></i>life cycle and disease progression</span><span><i style="background:#EE7A30"></i>infection</span><span><i class="dash" style="border-color:#D03027"></i>transmission between humans and mosquitoes</span><span><i style="background:#35A9DE"></i>egg laying</span><span><i style="background:#A5359F"></i>loss of <em>Wolbachia</em></span><span><i class="dot" style="border-color:#56A83A"></i>cytoplasmic incompatibility</span><span>✕ crossed out = infected with dengue</span></div>
+        <div class="leyenda el m-fade keep" data-b="1" data-l="es"><span><i style="background:#22668D"></i>ciclo de vida y avance de la enfermedad</span><span><i style="background:#EE7A30"></i>infección</span><span><i class="dash" style="border-color:#D03027"></i>contagio entre humanos y mosquitos</span><span><i style="background:#35A9DE"></i>puesta de huevos</span><span><i style="background:#A5359F"></i>pérdida de <em>Wolbachia</em></span><span><i class="dot" style="border-color:#56A83A"></i>incompatibilidad citoplasmática</span><span>✕ tachado = infectado con dengue</span></div>
+      </div>
+      <div style="flex:1">
+        <div class="def el m-fade keep" data-b="2" data-l="en" style="margin-top:0;font-size:19px"><b>Compartmental:</b> each circle is a group (compartment), e.g. susceptible, infected or recovered humans; aquatic-phase mosquitoes, males and females, with or without the bacterium. Arrows are the moves from one group to another.</div>
+        <div class="def el m-fade keep" data-b="2" data-l="es" style="margin-top:0;font-size:19px"><b>Compartimental:</b> cada círculo es un grupo (compartimento), p. ej. humanos susceptibles, infectados o recuperados; mosquitos en fase acuática, machos y hembras, con o sin la bacteria. Las flechas son los pasos de un grupo a otro.</div>
+        <div class="def el m-fade keep" data-b="3" data-l="en" style="font-size:19px"><b>Discrete time:</b> we go from week <i>k</i> to week <i>k</i>+1. Females with <i>Wolbachia</i> next week = those that emerge from the aquatic phase and survive + those already there that survive.</div>
+        <div class="def el m-fade keep" data-b="3" data-l="es" style="font-size:19px"><b>Tiempo discreto:</b> se pasa de la semana <i>k</i> a la <i>k</i>+1. Hembras con <i>Wolbachia</i> la próxima semana = las que emergen de la fase acuática y sobreviven + las que ya estaban y sobreviven.</div>
+        <div class="def el m-fade keep" data-b="4" data-l="en" style="font-size:19px"><b>Interventions:</b> the documented vector-control campaigns enter as bounded increases in adult mortality during estimated time windows.</div>
+        <div class="def el m-fade keep" data-b="4" data-l="es" style="font-size:19px"><b>Intervenciones:</b> las campañas de control vectorial documentadas entran como incrementos acotados de la mortalidad adulta durante ventanas de tiempo estimadas.</div>
+      </div>
+    </div>
+    <div class="el m-fade keep" data-b="3" style="text-align:center;margin-top:12px">
+      <div class="fig ecu"><div class="tex" data-tex="M_W^{\Fe}(k+1)=A_W^2(k)\,e^{-\frac{A(k)}{C(k)}}(1-\mu_A)(1-\eta(k))\,f+M_W^{\Fe}(k)\,(1-\alpha_m(k))(1-\mu_m)"></div></div>
+      <p class="fuente" style="margin-top:2px" data-l="en"><b>Figure 10.</b> Equation for the females with <i>Wolbachia</i> from week <i>k</i> to week <i>k</i>+1.</p>
+      <p class="fuente" style="margin-top:2px" data-l="es"><b>Figura 10.</b> Ecuación de las hembras con <i>Wolbachia</i> de la semana <i>k</i> a la <i>k</i>+1.</p>
+    </div>
+  </section>
+
+  <!-- 15 · CALIBRACIÓN -->
+  <section class="slide clase foco" data-label="Calibration" data-label-es="Calibración" data-sec="3">
+    <p class="cl-kicker" data-l="en">Methodology · validation and calibration</p>
+    <p class="cl-kicker" data-l="es">Metodología · validación y calibración</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">From thousands of fits to a paired counterfactual</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">De miles de ajustes a un contrafactual pareado</h2>
+    <div class="pasos" style="grid-template-columns:repeat(3,1fr)">
+      <div class="paso el m-fade" data-b="1"><b>1</b><span data-l="en"><b>Numerical verification</b> of the implementation.</span><span data-l="es"><b>Verificación numérica</b> de la implementación.</span></div>
+      <div class="paso el m-fade" data-b="2"><b>2</b><span data-l="en"><b>2400 independent random starts</b> with nonlinear optimization to estimate the parameters.</span><span data-l="es"><b>2400 arranques aleatorios independientes</b> con optimización no lineal para estimar los parámetros.</span></div>
+      <div class="paso el m-fade" data-b="3"><b>3</b><span data-l="en">An <b>acceptance criterion</b> for fits, calibrated against observation noise with a parametric bootstrap.</span><span data-l="es">Un <b>criterio de aceptación</b> de ajustes calibrado contra el ruido de observación con bootstrap paramétrico.</span></div>
+      <div class="paso el m-fade" data-b="4"><b>4</b><span data-l="en"><b>Uncertainty bands</b> obtained by propagating every accepted parameter vector.</span><span data-l="es"><b>Bandas de incertidumbre</b> propagando todos los vectores de parámetros aceptados.</span></div>
+      <div class="paso el m-fade" data-b="5"><b>5</b><span data-l="en"><b>Identifiability</b> in high dimension: confidence sub-contour boxes and global sensitivity analysis.</span><span data-l="es"><b>Identificabilidad</b> en dimensión alta: cajas de subcontorno de confianza y análisis de sensibilidad global.</span></div>
+      <div class="paso el m-fade" data-b="6" style="border-color:var(--const)"><b class="c-const">6</b><span data-l="en"><b>Paired counterfactual:</b> each accepted set is simulated again with <b>only</b> the releases switched off.</span><span data-l="es"><b>Contrafactual pareado:</b> cada conjunto aceptado se vuelve a simular anulando <b>solo</b> las liberaciones.</span></div>
+    </div>
+    <p class="t-small el m-fade keep" data-b="6" data-l="en" style="font-size:20px;margin-top:18px">So the estimated difference does not come from comparing different fits with each other. Methods: Rojas-Díaz et al., 2023; Xiao et al., 2018.</p>
+    <p class="t-small el m-fade keep" data-b="6" data-l="es" style="font-size:20px;margin-top:18px">Así, la diferencia estimada no depende de comparar ajustes distintos entre sí. Métodos: Rojas-Díaz et al., 2023; Xiao et al., 2018.</p>
+    <p class="resumen el m-fade" data-b="7" data-l="en"><b>In short:</b> we look for many good fits, keep those the noise in the data cannot rule out, and for each one compare the world with and without releases. The gap between the two is the effect of <i>Wolbachia</i>.</p>
+    <p class="resumen el m-fade" data-b="7" data-l="es"><b>En resumen:</b> buscamos muchos ajustes buenos, nos quedamos con los que el ruido de los datos no permite descartar y, para cada uno, comparamos el mundo con y sin liberaciones. La diferencia entre ambos es el efecto de <i>Wolbachia</i>.</p>
+  </section>
+
+  <!-- 16 · RESULTADOS: control vectorial -->
+  <section class="slide clase" data-label="Results: vector control" data-label-es="Resultados: control vectorial" data-sec="4">
+    <p class="cl-kicker" data-l="en">Results · partial, the project is ongoing</p>
+    <p class="cl-kicker" data-l="es">Resultados · parciales, el proyecto está en curso</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">Including the vector-control campaigns was indispensable</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">Incluir las campañas de control vectorial resultó indispensable</h2>
+    <div class="grid2" style="gap:30px;margin-top:10px">
+      <div>
+        <div class="stat el m-fade" data-b="1"><div class="v">≈ 0 %</div><div class="s" data-l="en">of parameter sets keep endemic transmission for the fourteen years <b>without</b> the control terms</div><div class="s" data-l="es">de los conjuntos de parámetros mantienen transmisión endémica durante los catorce años <b>sin</b> los términos de control</div></div>
+        <div class="stat el m-fade" data-b="2"><div class="v c-const">≈ 73 %</div><div class="s" data-l="en">keep it <b>with</b> two documented control episodes, which avoids artificial extinctions that would bias any counterfactual</div><div class="s" data-l="es">la mantienen <b>con</b> dos episodios documentados de control, lo que evita extinciones artificiales que sesgarían cualquier contrafactual</div></div>
+      </div>
+      <div>
+        <div class="def el m-fade keep" data-b="3" data-l="en" style="font-size:23px;margin-top:0"><b>An independent check:</b> the windows estimated by the model matched the reported events, although that information was never given to the fitting procedure.</div>
+        <div class="def el m-fade keep" data-b="3" data-l="es" style="font-size:23px;margin-top:0"><b>Una prueba independiente:</b> las ventanas estimadas por el modelo coincidieron con los eventos reportados, sin que esa información se hubiera suministrado al ajuste.</div>
+        <div class="fila el m-fade" data-b="4" style="margin-top:18px"><span class="v" data-l="en">Nov 2014</span><span class="v" data-l="es">Nov 2014</span><span data-l="en">the second pulse lands close to the independent peak of chikungunya notifications</span><span data-l="es">el segundo pulso se ubica cerca del pico independiente de notificación de chikunguña</span></div>
+      </div>
+    </div>
+    <p class="t-body el m-fade" data-b="5" data-l="en" style="font-size:22px;margin-top:20px">The main result so far: a model that integrates climate and interventions and reproduces fourteen years of epidemiological information for Medellín on three series at once.</p>
+    <p class="t-body el m-fade" data-b="5" data-l="es" style="font-size:22px;margin-top:20px">El principal resultado hasta ahora: un modelo que integra clima e intervenciones y reproduce catorce años de información epidemiológica de Medellín sobre tres series a la vez.</p>
+  </section>
+
+  <!-- 17 · RESULTADOS MEDELLÍN -->
+  <section class="slide clase foco" data-label="Results: Medellín" data-label-es="Resultados: Medellín" data-sec="4">
+    <p class="cl-kicker" data-l="en">Results · Medellín</p>
+    <p class="cl-kicker" data-l="es">Resultados · Medellín</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en" style="font-size:40px">Without <i>Wolbachia</i>, the model predicts epidemics that never happened</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es" style="font-size:40px">Sin <i>Wolbachia</i>, el modelo predice epidemias que nunca ocurrieron</h2>
+    <div class="two">
+      <div class="izq el m-fade" data-b="1" style="flex:2">
+        <img class="fig" src="img/resultados-medellin.png" alt="Medellín: no-Wolbachia model calibrated to July 2017 and projected through 2024" style="max-height:570px">
+        <p class="fuente" data-l="en"><b>Figure 11.</b> Medellín: no-<i>Wolbachia</i> model calibrated to July 2017 and projected through 2024, against reported cases.</p>
+        <p class="fuente" data-l="es"><b>Figura 11.</b> Medellín: modelo sin <i>Wolbachia</i> calibrado hasta julio de 2017 y proyectado hasta 2024, frente a los casos notificados.</p>
+      </div>
+      <div class="der">
+        <p class="t-body el m-fade" data-b="1" data-l="en" style="font-size:20px"><span class="c-var">Blue:</span> model (median and bands) · <span class="c-alert">red:</span> observed cases.</p>
+        <p class="t-body el m-fade" data-b="1" data-l="es" style="font-size:20px"><span class="c-var">Azul:</span> modelo (mediana y bandas) · <span class="c-alert">rojo:</span> casos observados.</p>
+        <div class="leer el m-fade" data-b="1" data-l="en" style="margin-top:4px"><b>How to read it:</b> the band is where the model expects the cases to fall. Red points inside the band: the model explains them; well below it: fewer cases than expected without <i>Wolbachia</i>.</div>
+        <div class="leer el m-fade" data-b="1" data-l="es" style="margin-top:4px"><b>Cómo leerla:</b> la banda es donde el modelo espera que caigan los casos. Puntos rojos dentro de la banda: el modelo los explica; muy por debajo: hubo menos casos de los esperados sin <i>Wolbachia</i>.</div>
+        <p class="t-body el m-fade" data-b="2" data-l="en" style="font-size:22px;line-height:1.4"><b>1 · Fit before the releases</b> (to Jul-2017): the model reproduces the 2010 and 2016 outbreaks; 92 % of the data fall inside the band.</p>
+        <p class="t-body el m-fade" data-b="2" data-l="es" style="font-size:22px;line-height:1.4"><b>1 · Ajuste antes de liberar</b> (hasta jul-2017): el modelo reproduce los brotes de 2010 y 2016; 92 % de los datos dentro de la banda.</p>
+        <p class="t-body el m-fade" data-b="3" data-l="en" style="font-size:22px;line-height:1.4"><b>2 · Extension, never told about the releases:</b> it predicts a 2019–2020 outbreak that <b>did not occur</b>.</p>
+        <p class="t-body el m-fade" data-b="3" data-l="es" style="font-size:22px;line-height:1.4"><b>2 · Extensión sin decirle al modelo que hubo liberaciones:</b> predice un brote en 2019–2020 que <b>no ocurrió</b>.</p>
+        <div class="stat el m-fade keep" data-b="4"><div class="v c-const">≈ 3×</div><div class="s" data-l="en">gap at the peak of the post-introduction window: the estimated effect attributable to <i>Wolbachia</i>, consistent across fitting procedures</div><div class="s" data-l="es">de diferencia en el pico de la ventana posterior a la introducción: el efecto estimado atribuible a <i>Wolbachia</i>, consistente entre procedimientos de ajuste</div></div>
+        <p class="t-body el m-fade keep" data-b="5" data-l="en" style="font-size:22px;line-height:1.4"><b>3 · But</b> in <b class="c-alert">2024</b> cases rise again.</p>
+        <p class="t-body el m-fade keep" data-b="5" data-l="es" style="font-size:22px;line-height:1.4"><b>3 · Pero</b> en <b class="c-alert">2024</b> los casos vuelven a subir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 · PÉRDIDA DEL EFECTO -->
+  <section class="slide clase" data-label="Results: loss of effect" data-label-es="Resultados: pérdida del efecto" data-sec="4">
+    <p class="cl-kicker" data-l="en">Results · the final years</p>
+    <p class="cl-kicker" data-l="es">Resultados · los años finales</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">A clear initial protective effect, followed by its loss</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">Un efecto protector inicial claro, seguido de su pérdida</h2>
+    <div class="grid2" style="gap:40px;margin-top:20px;align-items:start">
+      <div class="card el m-fade" data-b="1"><div class="k" data-l="en">2017 – 2022</div><div class="k" data-l="es">2017 – 2022</div><div class="v c-const" data-l="en">Protection</div><div class="v c-const" data-l="es">Protección</div><div class="s" data-l="en">Switching the releases off makes epidemics appear that did not occur in reality.</div><div class="s" data-l="es">Al anular las liberaciones aparecen epidemias que en la realidad no ocurrieron.</div></div>
+      <div class="card el m-fade" data-b="2"><div class="k">2024</div><div class="v c-alert" data-l="en">Outbreak</div><div class="v c-alert" data-l="es">Brote</div><div class="s" data-l="en">The model only reproduces the 2024 outbreak if the presence or efficacy of <i>Wolbachia</i> drops substantially in the previous period.</div><div class="s" data-l="es">El modelo solo reproduce el brote de 2024 si la presencia o la eficacia de <i>Wolbachia</i> disminuye de manera sustancial en el periodo previo.</div></div>
+    </div>
+    <p class="t-body el m-fade" data-b="3" data-l="en" style="font-size:24px;margin-top:30px;text-align:center">The data are compatible with an initial protective effect and a later loss of it, <b>possibly linked to the thermal sensitivity</b> of the bacterium.</p>
+    <p class="t-body el m-fade" data-b="3" data-l="es" style="font-size:24px;margin-top:30px;text-align:center">Los datos son compatibles con un efecto protector inicial seguido de su pérdida, <b>posiblemente asociada a la sensibilidad térmica</b> de la bacteria.</p>
+  </section>
+
+  <!-- 19 · RESULTADOS CALI -->
+  <section class="slide clase" data-label="Results: Cali" data-label-es="Resultados: Cali" data-sec="4">
+    <p class="cl-kicker" data-l="en">Results · Cali</p>
+    <p class="cl-kicker" data-l="es">Resultados · Cali</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en" style="font-size:40px">In Cali the no-<i>Wolbachia</i> model still explains the cases after the releases</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es" style="font-size:40px">En Cali el modelo sin <i>Wolbachia</i> sigue explicando los casos después de liberar</h2>
+    <div class="el m-fade" data-b="1">
+      <img class="fig" src="img/resultados-cali.png" alt="Cali: no-Wolbachia model calibrated to August 2020 and projected through 2024" style="width:1040px;margin:0 auto">
+      <p class="fuente" style="margin-top:2px" data-l="en"><b>Figure 12.</b> Cali: no-<i>Wolbachia</i> model calibrated to August 2020 and projected through 2024, against reported cases.</p>
+      <p class="fuente" style="margin-top:2px" data-l="es"><b>Figura 12.</b> Cali: modelo sin <i>Wolbachia</i> calibrado hasta agosto de 2020 y proyectado hasta 2024, frente a los casos notificados.</p>
+    </div>
+    <p class="t-body el m-fade" data-b="2" data-l="en" style="font-size:22px;margin-top:10px">Calibrated to Aug-2020; releases from Sep-2020. Afterwards 80 % of the data fall inside the band: unlike Medellín, no clear gap appears. The <b class="c-alert">2024</b> outbreak exceeds even the model's median.</p>
+    <p class="t-body el m-fade" data-b="2" data-l="es" style="font-size:22px;margin-top:10px">Calibrado hasta ago-2020; liberaciones desde sep-2020. Después, el 80 % de los datos cae dentro de la banda: a diferencia de Medellín, no aparece una brecha clara. El brote de <b class="c-alert">2024</b> supera incluso la mediana del modelo.</p>
+    <p class="resumen el m-fade" data-b="3" data-l="en"><b>In short:</b> it is read like Medellín (band = what the model expects without <i>Wolbachia</i>), but here the cases stay inside the band, so a clear effect of the releases does not show yet.</p>
+    <p class="resumen el m-fade" data-b="3" data-l="es"><b>En resumen:</b> se lee igual que Medellín (banda = lo que el modelo espera sin <i>Wolbachia</i>), pero aquí los casos siguen dentro de la banda: todavía no se ve un efecto claro de las liberaciones.</p>
+  </section>
+
+  <!-- 20 · DISCUSIÓN -->
+  <section class="slide clase" data-label="Discussion" data-label-es="Discusión" data-sec="5">
+    <p class="cl-kicker" data-l="en">Discussion</p>
+    <p class="cl-kicker" data-l="es">Discusión</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">The 2024 outbreak admits two readings</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">El brote de 2024 admite dos lecturas</h2>
+    <div style="text-align:center;margin-bottom:24px" class="el m-fade" data-b="1"><span class="chip c-alert" style="font-size:28px;padding:8px 26px"><b data-l="en">2024 outbreak</b><b data-l="es">Brote de 2024</b></span></div>
+    <div class="rombo">
+      <div class="card el m-fade" data-b="2"><div class="v" data-l="en">A real loss, driven by temperature</div><div class="v" data-l="es">Una pérdida real, por la temperatura</div><div class="s" data-l="en">If the thermal conditions of the Aburrá Valley lower the density of <i>Wolbachia</i> in the mosquito, protection fades over time and the 2024 outbreak is its expected consequence.</div><div class="s" data-l="es">Si las condiciones térmicas del Valle de Aburrá reducen la densidad de <i>Wolbachia</i> en el mosquito, la protección disminuye con el tiempo y el brote de 2024 es su consecuencia esperable.</div></div>
+      <div class="card el m-fade" data-b="3"><div class="v" data-l="en">An artefact of the model</div><div class="v" data-l="es">Un artefacto del modelo</div><div class="s" data-l="en">Over fourteen years, under-reporting, control practices, urban structure or serotypes may have changed. The 2023–2024 outbreak was linked to the return of DENV-3 after a decade of low circulation (Gómez et al., 2024), which the model does not represent.</div><div class="s" data-l="es">En catorce años pudieron cambiar el subregistro, las prácticas de control, la estructura urbana o los serotipos. El brote de 2023–2024 se asoció a la reintroducción de DENV-3 tras una década de escasa circulación (Gómez et al., 2024), algo que el modelo no representa.</div></div>
+    </div>
+    <div style="text-align:center;margin-top:26px" class="el m-fade" data-b="4"><span class="chip c-const" style="font-size:26px;padding:8px 26px" data-l="en"><b>Field measurements</b>: how many mosquitoes carry the bacterium today?</span><span class="chip c-const" style="font-size:26px;padding:8px 26px" data-l="es"><b>Mediciones de campo</b>: ¿cuántos mosquitos tienen hoy la bacteria?</span></div>
+  </section>
+
+  <!-- 21 · DISCUSIÓN: el vacío de evidencia -->
+  <section class="slide clase foco" data-label="Discussion: the evidence gap" data-label-es="Discusión: el vacío de evidencia" data-sec="5">
+    <p class="cl-kicker" data-l="en">Discussion · what the data cannot tell yet</p>
+    <p class="cl-kicker" data-l="es">Discusión · lo que los datos aún no dicen</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">The field monitoring ended almost two years before the outbreak</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">El seguimiento en campo terminó casi dos años antes del brote</h2>
+    <div class="linea-t el m-fade" data-b="1">
+      <div class="hito"><span class="a">2015</span><span data-l="en">releases begin</span><span data-l="es">empiezan las liberaciones</span></div>
+      <div class="hito"><span class="a">2019</span><span data-l="en">releases completed</span><span data-l="es">terminan las liberaciones</span></div>
+      <div class="hito c-coef"><span class="a">Apr 2022</span><span data-l="en">last entomological measurement</span><span data-l="es">última medición entomológica</span></div>
+      <div class="hito c-alert"><span class="a">2024</span><span data-l="en">outbreak peak</span><span data-l="es">pico del brote</span></div>
+    </div>
+    <p class="t-body el m-fade" data-b="2" data-l="en" style="font-size:23px;margin-top:30px">Any statement about <i>Wolbachia</i> prevalence during the outbreak is, today, an extrapolation of the model, not an observation.</p>
+    <p class="t-body el m-fade" data-b="2" data-l="es" style="font-size:23px;margin-top:30px">Cualquier afirmación sobre la prevalencia de <i>Wolbachia</i> durante el brote es, hoy, extrapolación del modelo y no observación.</p>
+    <div class="def el m-fade keep" data-b="3" data-l="en" style="font-size:21px">Much of the evidence on the persistence and sustained efficacy of <i>w</i>Mel comes from the same groups that carry out the releases. That does not invalidate it, but it strengthens the case for <b>independent analyses on open data</b> and, above all, <b>entomological measurements made by third parties</b>: the main operational recommendation of this work.</div>
+    <div class="def el m-fade keep" data-b="3" data-l="es" style="font-size:21px">Buena parte de la evidencia sobre la persistencia y la eficacia sostenida de <i>w</i>Mel proviene de los mismos grupos que ejecutan las liberaciones. Eso no la invalida, pero refuerza la conveniencia de <b>análisis independientes con datos abiertos</b> y, sobre todo, de <b>mediciones entomológicas realizadas por terceros</b>: la principal recomendación operativa del trabajo.</div>
+  </section>
+
+  <!-- 22 · CONCLUSIONES -->
+  <section class="slide clase foco" data-label="Conclusions" data-label-es="Conclusiones" data-sec="5">
+    <p class="cl-kicker" data-l="en">Conclusions</p>
+    <p class="cl-kicker" data-l="es">Conclusiones</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en">There was a positive effect, but today there is no evidence that it lasts</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es">Hubo un efecto positivo, pero hoy falta evidencia de que se mantenga</h2>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="obj el m-fade" data-b="1"><span class="n">1</span><span data-l="en">A <b class="c-var">mathematical model</b> reproduces fourteen years of dengue in Medellín by integrating climate and the city's fumigation and control campaigns, so the effect of <i>Wolbachia</i> is not confused with that of other interventions.</span><span data-l="es">Un <b class="c-var">modelo matemático</b> reproduce catorce años de dengue en Medellín integrando el clima y las campañas de fumigación y control, para no confundir el efecto de <i>Wolbachia</i> con el de otras intervenciones.</span></div>
+      <div class="obj el m-fade" data-b="2"><span class="n">2</span><span data-l="en">According to the model, the releases had a clear <b class="c-const">positive impact</b>: without them, epidemics appear that did not occur.</span><span data-l="es">Según el modelo, las liberaciones tuvieron un <b class="c-const">impacto positivo</b> claro: sin ellas aparecen epidemias que no ocurrieron.</span></div>
+      <div class="obj el m-fade" data-b="3"><span class="n">3</span><span data-l="en">That effect does not last: to explain the <b class="c-alert">2024</b> outbreak the bacterium must have lost presence or efficacy, pointing to temperature as a possible cause.</span><span data-l="es">Ese efecto no se mantiene: para explicar el brote de <b class="c-alert">2024</b> la bacteria debió perder presencia o eficacia, lo que apunta a la temperatura como posible causa.</span></div>
+      <div class="obj el m-fade" data-b="4"><span class="n">4</span><span data-l="en"><i>Wolbachia</i> prevalence stopped being measured in April 2022: without new data we cannot tell a real loss from a model losing precision on long series.</span><span data-l="es">La prevalencia de <i>Wolbachia</i> dejó de medirse en abril de 2022: sin nuevas mediciones no se distingue una pérdida real de un modelo que pierde precisión en series largas.</span></div>
+      <div class="obj el m-fade keep" data-b="5"><span class="n">5</span><span data-l="en">Before scaling up or discarding the strategy in Colombia, <b>independent and sustained entomological measurements</b> are needed, especially in warm cities.</span><span data-l="es">Antes de ampliar o descartar la estrategia en Colombia se requieren <b>mediciones entomológicas independientes y sostenidas</b>, especialmente en ciudades cálidas.</span></div>
+    </div>
+  </section>
+
+  <!-- 23 · REFERENCIAS -->
+  <section class="slide clase" data-label="References" data-label-es="Referencias" data-sec="5">
+    <p class="cl-kicker" data-l="en">Bibliography</p>
+    <p class="cl-kicker" data-l="es">Referencias bibliográficas</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en" style="font-size:36px;margin-bottom:16px">References</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es" style="font-size:36px;margin-bottom:16px">Referencias</h2>
+    <ul class="refs el m-fade" data-b="0">
+      <li>Adekunle, A. I., Meehan, M. T., &amp; McBryde, E. S. (2019). Mathematical analysis of a <i>Wolbachia</i> invasive model with imperfect maternal transmission and loss of <i>Wolbachia</i> infection. <i>Infectious Disease Modelling</i>, 4, 265–285. https://doi.org/10.1016/j.idm.2019.10.001</li>
+      <li>Bhatt, S., et al. (2013). The global distribution and burden of dengue. <i>Nature</i>, 496, 504–507.</li>
+      <li>Dye, D., &amp; Cain, J. W. (2024). Efficacy of <i>Wolbachia</i>-based mosquito control: Predictions of a spatially discrete mathematical model. <i>PLOS ONE</i>, 19(3), e0297964. https://doi.org/10.1371/journal.pone.0297964</li>
+      <li>Gómez, M., et al. (2024). Dengue outbreak caused by multiple virus serotypes and lineages, Colombia, 2023–2024. <i>Emerging Infectious Diseases</i>, 30(11). https://doi.org/10.3201/eid3011.241031</li>
+      <li>Hoffmann, A. A., et al. (2011). Successful establishment of <i>Wolbachia</i> in <i>Aedes</i> populations to suppress dengue transmission. <i>Nature</i>, 476, 454–457. https://doi.org/10.1038/nature10356</li>
+      <li>Lizarralde-Bejarano, D. P., Rojas-Díaz, D., Arboleda-Sánchez, S., &amp; Puerta-Yepes, M. E. (2020). Sensitivity, uncertainty and identifiability analyses to define a dengue transmission model with real data of an endemic municipality of Colombia. <i>PLoS ONE</i>, 15(3), e0229668.</li>
+      <li>Porter, J., &amp; Sullivan, W. (2023). The cellular lives of <i>Wolbachia</i>. <i>Nature Reviews Microbiology</i>, 21, 750–766.</li>
+      <li>Rodríguez-Morales, A. J., et al. (2024). The epidemiological impact of dengue in Colombia: A systematic review. <i>Am J Trop Med Hyg</i>, 112(1), 182–188. https://doi.org/10.4269/ajtmh.23-0907</li>
+      <li>Rodríguez-Morales, A. J., et al. (2024). Cost of dengue in Colombia: A systematic review. <i>PLoS Negl Trop Dis</i>. https://doi.org/10.1371/journal.pntd.0012718</li>
+      <li>Rojas-Díaz, D., Cataño-López, A., Vélez, C. M., Ortiz, S., &amp; Laniado, H. (2023). Confidence sub-contour box: An alternative to traditional confidence intervals. <i>Computational Statistics</i>. https://doi.org/10.1007/s00180-023-01362-4</li>
+      <li>Ross, P. A., Ritchie, S. A., Axford, J. K., &amp; Hoffmann, A. A. (2020). Loss of cytoplasmic incompatibility and minimal fecundity effects explain fluctuations in wMel <i>Wolbachia</i> densities and frequencies in <i>Aedes aegypti</i>. <i>PLoS Negl Trop Dis</i>, 14(1), e0007958.</li>
+      <li>Ryan, P. A., et al. (2019). Establishment of wMel <i>Wolbachia</i> in <i>Aedes aegypti</i> mosquitoes and reduction of local dengue transmission in Cairns and surrounding locations in northern Queensland, Australia. <i>Gates Open Research</i>, 3, 1547.</li>
+      <li>Shepard, D. S., Undurraga, E. A., Halasa, Y. A., &amp; Stanaway, J. D. (2016). The global economic burden of dengue: a systematic analysis. <i>The Lancet Infectious Diseases</i>, 16(8), 935–941.</li>
+      <li>Vélez, I. D., et al. (2023). Large-scale releases and establishment of wMel <i>Wolbachia</i> in <i>Aedes aegypti</i> mosquitoes throughout the Cities of Bello, Medellín and Itagüí, Colombia. <i>PLoS Negl Trop Dis</i>, 17(11), e0011642.</li>
+      <li>World Health Organization (2012). <i>Dengue and severe dengue</i>. Fact sheet No. 117.</li>
+      <li>Xiao, S., Lu, Z., &amp; Wang, P. (2018). Multivariate global sensitivity analysis based on distance components decomposition. <i>Structural and Multidisciplinary Optimization</i>, 57(1), 279–291.</li>
+    </ul>
+  </section>
+
+  <!-- 24 · CIERRE -->
+  <section class="slide clase center" data-label="Thank you" data-label-es="Cierre">
+    <h2 class="t-title el m-write" data-b="0" data-l="en" style="font-size:64px;margin:0 auto 30px">Thank you!</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es" style="font-size:64px;margin:0 auto 30px">¡Muchas gracias!</h2>
+    <p class="t-lead el m-fade" data-b="1" data-l="en" style="font-size:36px;color:var(--grey)">Questions?</p>
+    <p class="t-lead el m-fade" data-b="1" data-l="es" style="font-size:36px;color:var(--grey)">¿Preguntas?</p>
+  </section>
+
+  <!-- 25 · ANEXO -->
+  <section class="slide clase" data-label="Appendix: equations" data-label-es="Anexo: ecuaciones" data-sec="5">
+    <p class="cl-kicker" data-l="en">Appendix · vector equations</p>
+    <p class="cl-kicker" data-l="es">Anexo · ecuaciones del vector</p>
+    <h2 class="t-title el m-write" data-b="0" data-l="en" style="font-size:34px;margin-bottom:10px">Full equations of the mosquito population</h2>
+    <h2 class="t-title el m-write" data-b="0" data-l="es" style="font-size:34px;margin-bottom:10px">Ecuaciones completas de la población de mosquitos</h2>
+    <div class="el m-fade" data-b="1">
+      <div class="tex anexo" data-tex="\begin{aligned}
+E(k+1) &amp;= r\big(M_I^{\Fe}(k)+M_S^{\Fe}(k)+\alpha_m(k)^{\alpha_{ME}}\,(M_W^{\Fe}(k)+M_W^{\Fx}(k))\big)+(1-\xi(\delta_P(k)))(1-\mu_E)(\alpha_m(k)E_W(k)+E(k))\\
+A^1(k+1) &amp;= \xi(\delta_P(k))\,(E(k)+\alpha_m(k)E_W(k))\\
+A^2(k+1) &amp;= e^{-\frac{A(k)}{C(k)}}(1-\mu_A)(A^1(k)+\alpha_m(k)A_W^1(k))\\
+M_S^{\Fe}(k+1) &amp;= A^2(k)e^{-\frac{A(k)}{C(k)}}(1-\mu_A)(1-\eta(k+1))f+(1-\Phi_{HM}(k))(1-\mu_m)M_S^{\Fe}(k)+M_W^{\Fe}(k)\alpha_m(k)(1-\mu_m)\\
+M_S^{\Fx}(k+1) &amp;= A^2(k)e^{-\frac{A(k)}{C(k)}}(1-\mu_A)\eta(k+1)f+(1-\Phi_{HM}(k))(1-\mu_m)M_S^{\Fx}(k)+M_W^{\Fx}(k)\alpha_m(k)(1-\mu_m)\\
+M_I^{\Fe}(k+1) &amp;= \Phi_{HM}(k)(1-\mu_m)M_S^{\Fe}(k)+(1-\mu_m)M_I^{\Fe}(k)\\
+M_I^{\Fx}(k+1) &amp;= \Phi_{HM}(k)(1-\mu_m)M_S^{\Fx}(k)+(1-\mu_m)M_I^{\Fx}(k)\\
+M^{\Ma}(k+1) &amp;= A^2(k)e^{-\frac{A(k)}{C(k)}}(1-\mu_A)(1-f)+(M^{\Ma}(k)+\alpha_m(k)M_W^{\Ma}(k))(1-\mu_m)\\
+E_W(k+1) &amp;= r(1-\alpha_m(k)^{\alpha_{ME}})(M_W^{\Fe}(k)+M_W^{\Fx}(k))+(1-\xi(\delta_P(k)))(1-\mu_E)(1-\alpha_m(k))E_W(k)\\
+A_W^1(k+1) &amp;= \xi(\delta_P(k))(1-\alpha_m(k))E_W(k)\\
+A_W^2(k+1) &amp;= e^{-\frac{A(k)}{C(k)}}(1-\mu_A)(1-\alpha_m(k))A_W^1(k)\\
+M_W^{\Fe}(k+1) &amp;= A_W^2(k)e^{-\frac{A(k)}{C(k)}}(1-\mu_A)(1-\eta(k+1))f+M_W^{\Fe}(k)(1-\alpha_m(k))(1-\mu_m)\\
+M_W^{\Fx}(k+1) &amp;= A_W^2(k)e^{-\frac{A(k)}{C(k)}}(1-\mu_A)\eta(k+1)f+M_W^{\Fx}(k)(1-\alpha_m(k))(1-\mu_m)\\
+M_W^{\Ma}(k+1) &amp;= A_W^2(k)e^{-\frac{A(k)}{C(k)}}(1-\mu_A)(1-f)+M_W^{\Ma}(k)(1-\alpha_m(k))(1-\mu_m)
+\end{aligned}"></div>
+    </div>
+  </section>

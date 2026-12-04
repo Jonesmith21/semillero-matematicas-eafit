@@ -97,6 +97,13 @@ window.SEMILLERO = {
         "Introducción corta e interactiva: observabilidad, el filtro de Kalman como predicción y corrección, y el filtro extendido identificando en tiempo real las tasas de un brote SIRS. Con el código en MATLAB y una plantilla en MATLAB y Python para aplicarlo a un modelo propio.",
       enlace: "cursos/filtro-kalman/presentacion.html",
     },
+    {
+      titulo: "Can Colombia get rid of dengue? · Wolbachia y dengue en Medellín",
+      linea: "biomat",
+      descripcion:
+        "Proyecto en curso del semillero, en inglés y en español (botón EN/ES): un modelo en tiempo discreto de humanos y mosquitos con y sin Wolbachia, calibrado con catorce años de datos públicos de Medellín, el contrafactual sin liberaciones, la pérdida del efecto en 2024 y por qué hacen falta mediciones de campo independientes.",
+      enlace: "charlas/wolbachia-dengue/presentacion.html",
+    },
   ],
 
   // Curso de la toolbox GSUA-CSB (las páginas viven en el sitio de la toolbox).
